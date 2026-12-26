@@ -1,0 +1,4 @@
+token method: tiktoken-cl100k_base
+CLAUDE.md chars= 372 tokens= 88 method= tiktoken-cl100k_base
+AGENTS.md chars= 302 tokens= 68 method= tiktoken-cl100k_base
+README.md chars= 156 tokens= 32 method= tiktoken-cl100k_base

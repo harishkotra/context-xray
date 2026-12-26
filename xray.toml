@@ -1,0 +1,18 @@
+base_url = "https://api.particle.ai/v1"
+model = "deepseek-v4.1-flash"
+api_key_env = "PARTICLE_API_KEY"
+
+# Weights renormalised to sum 100 (the spec list sums to 105).
+[weights]
+1 = 14
+2 = 11
+3 = 9
+4 = 13
+5 = 8
+6 = 8
+7 = 7
+8 = 9
+9 = 5
+10 = 6
+11 = 5
+12 = 5

@@ -1,0 +1,2 @@
+run1=28 run2=28 identical=True
+[(1, 'fail', 0), (2, 'fail', 0), (3, 'fail', 0), (4, 'pass', 13), (5, 'warn', 4), (6, 'fail', 0), (7, 'warn', 3), (8, 'fail', 0), (9, 'warn', 2), (10, 'pass', 6), (11, 'fail', 0), (12, 'fail', 0)]

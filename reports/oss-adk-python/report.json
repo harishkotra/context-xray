@@ -1,0 +1,766 @@
+{
+  "repo_path": "/private/tmp/oss-adk-full",
+  "run_date": "2026-12-26",
+  "score": 76,
+  "grade": "B",
+  "token_method": "tiktoken-cl100k_base",
+  "always_loaded_tokens": 961,
+  "always_loaded_chars": 3760,
+  "pct_of_200k_window": 0.481,
+  "tokens_per_turn": 961,
+  "files_found": 23,
+  "files_always": 2,
+  "files_lazy": 21,
+  "arithmetic": "score = r1(pass)=14/14 + r2(pass)=11/11 + r3(pass)=9/9 + r4(pass)=13/13 + r5(fail)=0/8 + r6(fail)=0/8 + r7(pass)=7/7 + r8(pass)=9/9 + r9(pass)=5/5 + r10(pass)=6/6 + r11(fail)=0/5 + r12(warn)=2/5 = 76/100 (pass=full weight, warn=half, fail=0)",
+  "rules": [
+    {
+      "id": 1,
+      "name": "Conflicting instructions",
+      "weight": 14,
+      "status": "pass",
+      "earned": 14,
+      "detail": "No cross-file contradictory clause pair found.",
+      "evidence": []
+    },
+    {
+      "id": 2,
+      "name": "Stale facts",
+      "weight": 11,
+      "status": "pass",
+      "earned": 11,
+      "detail": "No hardcoded date/version older than 90 days relative to run date.",
+      "evidence": []
+    },
+    {
+      "id": 3,
+      "name": "Duplicated rules",
+      "weight": 9,
+      "status": "pass",
+      "earned": 9,
+      "detail": "No duplicated normalised rule across always-loaded files.",
+      "evidence": []
+    },
+    {
+      "id": 4,
+      "name": "Token bloat on the always-loaded path",
+      "weight": 13,
+      "status": "pass",
+      "earned": 13,
+      "detail": "Always-loaded tokens = 961 (<1500, excellent band).",
+      "evidence": []
+    },
+    {
+      "id": 5,
+      "name": "No verification section",
+      "weight": 8,
+      "status": "fail",
+      "earned": 0,
+      "detail": "No instruction file tells the agent how to verify its own work.",
+      "evidence": [
+        {
+          "file": "AGENTS.md",
+          "line": 1,
+          "quote": "## Project Overview"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "No stop condition",
+      "weight": 8,
+      "status": "fail",
+      "earned": 0,
+      "detail": "No instruction bounds the loop (no max steps / 'stop when').",
+      "evidence": [
+        {
+          "file": "AGENTS.md",
+          "line": 1,
+          "quote": "## Project Overview"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Unbounded tool output",
+      "weight": 7,
+      "status": "pass",
+      "earned": 7,
+      "detail": "Tool-use instructions carry limits, or none were found.",
+      "evidence": []
+    },
+    {
+      "id": 8,
+      "name": "Secrets in context",
+      "weight": 9,
+      "status": "pass",
+      "earned": 9,
+      "detail": "No key-shaped strings or literal tokens in always-loaded files.",
+      "evidence": []
+    },
+    {
+      "id": 9,
+      "name": "Unfalsifiable claims",
+      "weight": 5,
+      "status": "pass",
+      "earned": 5,
+      "detail": "No unfalsifiable superlatives in always-loaded files.",
+      "evidence": []
+    },
+    {
+      "id": 10,
+      "name": "Tool description overload",
+      "weight": 6,
+      "status": "pass",
+      "earned": 6,
+      "detail": "No MCP/tool config found, or descriptions within limits.",
+      "evidence": []
+    },
+    {
+      "id": 11,
+      "name": "Dead references",
+      "weight": 5,
+      "status": "fail",
+      "earned": 0,
+      "detail": "Dead reference(s) among 172 checked paths/commands.",
+      "evidence": [
+        {
+          "file": ".agents/skills/adk-architecture/SKILL.md",
+          "line": 53,
+          "quote": "| `BaseNode`, `START` | `workflow/_base_node.py` |"
+        },
+        {
+          "file": ".agents/skills/adk-architecture/SKILL.md",
+          "line": 54,
+          "quote": "| `Workflow`, `_LoopState` | `workflow/_workflow.py` |"
+        },
+        {
+          "file": ".agents/skills/adk-architecture/SKILL.md",
+          "line": 55,
+          "quote": "| `Graph`, edge compilation | `workflow/_graph.py` |"
+        },
+        {
+          "file": ".agents/skills/adk-architecture/SKILL.md",
+          "line": 56,
+          "quote": "| `NodeRunner` | `workflow/_node_runner.py` |"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Model config absent",
+      "weight": 5,
+      "status": "warn",
+      "earned": 2,
+      "detail": "Endpoint documented but a model name is also hardcoded.",
+      "evidence": [
+        {
+          "file": ".agents/skills/adk-sample-creator/SKILL.md",
+          "line": 62,
+          "quote": "changes; hardcoding `model=\"gemini-2.5-flash\"` pins the sample to a model that"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "kind": "instruction",
+      "loaded_mode": "always",
+      "chars": 1420,
+      "tokens": 317,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 30,
+      "frontmatter": {},
+      "referenced_paths": [
+        ".agents/skills/",
+        ".agents/skills/adk-architecture/SKILL.md",
+        ".agents/skills/adk-setup/SKILL.md"
+      ]
+    },
+    {
+      "path": "README.md",
+      "kind": "readme_section",
+      "loaded_mode": "always",
+      "chars": 2340,
+      "tokens": 644,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 37,
+      "frontmatter": {},
+      "referenced_paths": []
+    },
+    {
+      "path": ".agents/skills/adk-agent-builder/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 3518,
+      "tokens": 880,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 71,
+      "frontmatter": {
+        "name": "adk-agent-builder",
+        "description": ">-"
+      },
+      "referenced_paths": [
+        "contributing/",
+        "src/google/adk/",
+        "references/getting-started.md",
+        "references/import-paths.md",
+        "references/best-practices.md",
+        "references/tool-catalog.md",
+        "references/function-nodes.md",
+        "references/llm-agent-nodes.md",
+        "references/task-mode.md",
+        "references/routing-and-conditions.md",
+        "references/parallel-and-fanout.md",
+        "references/dynamic-nodes.md",
+        "references/human-in-the-loop.md",
+        "references/advanced-patterns.md",
+        "references/multi-agent.md",
+        "references/state-and-events.md",
+        "references/session-and-state.md",
+        "references/callbacks-and-plugins.md",
+        "references/testing.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/adk-architecture/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 4998,
+      "tokens": 1267,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 79,
+      "frontmatter": {
+        "name": "adk-architecture",
+        "description": ">-"
+      },
+      "referenced_paths": [
+        "src/google/adk/",
+        "references/interface-base-node.md",
+        "references/interface-workflow.md",
+        "references/interface-runner.md",
+        "references/interface-agent.md",
+        "references/interface-base-agent.md",
+        "references/interface-event.md",
+        "references/architecture-context.md",
+        "references/architecture-node-runner.md",
+        "references/architecture-runner-roles.md",
+        "references/architecture-checkpoint-resume.md",
+        "references/architecture-workflow-resumability.md",
+        "references/architecture-observability.md",
+        "references/architecture-llm-context-orchestration.md",
+        "references/api-principles.md",
+        "workflow/_base_node.py",
+        "workflow/_workflow.py",
+        "workflow/_graph.py",
+        "workflow/_node_runner.py",
+        "workflow/_dynamic_node_scheduler.py",
+        "workflow/utils/_replay_manager.py",
+        "workflow/utils/_replay_interceptor.py",
+        "workflow/_errors.py",
+        "agents/context.py",
+        "agents/readonly_context.py",
+        "agents/invocation_context.py",
+        "agents/base_agent.py",
+        "agents/llm_agent.py",
+        "flows/llm_flows/",
+        "context/",
+        "prompt/",
+        "tools/",
+        "extensions/",
+        "core/",
+        "events/event.py",
+        "events/event_actions.py",
+        "parent.child@1",
+        "events/_branch_path.py",
+        "wf@1/child@2",
+        "events/_node_path_builder.py",
+        "runners.py",
+        "live/live_request_queue.py",
+        "telemetry/node_tracing.py",
+        "apps/_configs.py",
+        "workflow/",
+        "workflow/__init__.py"
+      ]
+    },
+    {
+      "path": ".agents/skills/adk-debug/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 3445,
+      "tokens": 896,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 67,
+      "frontmatter": {
+        "name": "adk-debug",
+        "description": ">-"
+      },
+      "referenced_paths": [
+        "/tmp/agents_log/agent.latest.log",
+        "references/logs-and-traces.md",
+        "references/failure-modes.md",
+        "nodeInfo.path",
+        "references/event-flow.md",
+        "references/cli-run.md",
+        "references/web-api.md",
+        "/run",
+        "/run_sse",
+        "tests/unittests/",
+        "contributing/samples/"
+      ]
+    },
+    {
+      "path": ".agents/skills/adk-git/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 5291,
+      "tokens": 1135,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 119,
+      "frontmatter": {
+        "name": "adk-git",
+        "description": ">-"
+      },
+      "referenced_paths": [
+        "CHANGELOG.md",
+        ".github/release-please-config.json",
+        ".pre-commit-config.yaml",
+        ".github/pull_request_template.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/adk-review/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 8510,
+      "tokens": 1998,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 163,
+      "frontmatter": {
+        "name": "adk-review",
+        "description": ">-"
+      },
+      "referenced_paths": [
+        "src/google/adk/",
+        "__init__.py",
+        ".py",
+        "pyproject.toml",
+        "asyncio.Lock",
+        "docs/guides/",
+        "contributing/samples/",
+        "tests/unittests/",
+        "test_{module}*.py",
+        "pytest.importorskip"
+      ]
+    },
+    {
+      "path": ".agents/skills/adk-sample-creator/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 5333,
+      "tokens": 1277,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 160,
+      "frontmatter": {
+        "name": "adk-sample-creator",
+        "description": ">-"
+      },
+      "referenced_paths": [
+        "agent.py",
+        "README.md",
+        "contributing/samples/",
+        "contributing/samples/{category}/{sample_name}/",
+        "workflows/",
+        "plugins/plugin_reflect_tool_retry/basic/",
+        "references/readme-template.md",
+        "__init__.py",
+        "tests/*.json",
+        "model=\"gemini-2.5-flash\"",
+        "google.adk",
+        "google.adk.workflow._*",
+        "ctx.run_node",
+        "docs/guides/",
+        "contributing/samples/workflows/dynamic_nodes/agent.py",
+        "contributing/samples/workflows/fan_out_fan_in/agent.py"
+      ]
+    },
+    {
+      "path": ".agents/skills/adk-setup/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 3971,
+      "tokens": 952,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 116,
+      "frontmatter": {
+        "name": "adk-setup",
+        "description": ">-",
+        "disable-model-invocation": "true"
+      },
+      "referenced_paths": [
+        "pyproject.toml",
+        "uv.lock"
+      ]
+    },
+    {
+      "path": ".agents/skills/adk-style/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 3227,
+      "tokens": 825,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 46,
+      "frontmatter": {
+        "name": "adk-style",
+        "description": ">-"
+      },
+      "referenced_paths": [
+        "src/google/adk/",
+        "tests/unittests/",
+        ".py",
+        "__init__.py",
+        "references/visibility.md",
+        "references/imports.md",
+        "references/typing.md",
+        "references/pydantic.md",
+        "references/formatting.md",
+        "references/documentation.md",
+        "references/logging.md",
+        "references/async.md",
+        "references/file-organization.md",
+        "references/testing.md",
+        "cli/",
+        "tests/unittests/test_import_loading.py"
+      ]
+    },
+    {
+      "path": ".agents/skills/adk-unit-design/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 3033,
+      "tokens": 700,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 69,
+      "frontmatter": {
+        "name": "adk-unit-design",
+        "description": ">-"
+      },
+      "referenced_paths": [
+        "docs/design/{topic}/{unit}/index.md",
+        "docs/guides/",
+        "docs/design/",
+        "index.md",
+        "src/google/adk/workflow/_function_node.py",
+        "docs/design/workflow/function_node/index.md",
+        "src/google/adk/events/event.py",
+        "docs/design/events/event/index.md",
+        "{repo_root}/src/google/adk/{topic}/{unit}.py",
+        "references/design-template.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/adk-unit-guide/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 11650,
+      "tokens": 2731,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 238,
+      "frontmatter": {
+        "name": "adk-unit-guide",
+        "description": ">-"
+      },
+      "referenced_paths": [
+        "docs/guides/{topic}/{unit}/index.md",
+        "docs/guides/README.md",
+        "docs/design/",
+        "contributing/samples/",
+        "e.g",
+        "docs/design/{topic}/{unit}/index.md",
+        "docs/guides/",
+        "index.md",
+        "src/google/adk/workflow/_function_node.py",
+        "docs/guides/workflow/function_node/index.md",
+        "src/google/adk/plugins/reflect_retry_tool_plugin.py",
+        "docs/guides/plugins/reflect_retry_tool_plugin/index.md",
+        "docs/guides/agents/llm_agent/",
+        "single_turn.md",
+        "task.md",
+        "scripts/check_new_py_files.py",
+        "src/google/adk/",
+        "src/google/adk/internal/",
+        "src/google/adk/platform/internal/",
+        "src/google/adk/v1/",
+        "__init__.py",
+        "cli/",
+        "utils/",
+        "_utils.py",
+        "_helper.py",
+        "_helpers.py",
+        "_types.py",
+        "_errors.py",
+        "_exceptions.py",
+        "_constants.py",
+        "docs/guides/errors/index.md",
+        "google.adk.errors",
+        "google.adk",
+        "references/guide-template.md"
+      ]
+    },
+    {
+      "path": ".agents/skills/adk-verify-snippets/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 5669,
+      "tokens": 1338,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 137,
+      "frontmatter": {
+        "name": "adk-verify-snippets",
+        "description": ">-"
+      },
+      "referenced_paths": [
+        "run.py",
+        ".py",
+        "_REPORT.md",
+        "Workflow-Guide.md",
+        "workflowguide_REPORT.md",
+        "Workflow-Guide_REPORT.md"
+      ]
+    },
+    {
+      "path": "contributing/samples/environment_and_skills/e2b_env_skill_toolset/skills/calc-skill/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 305,
+      "tokens": 66,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 6,
+      "frontmatter": {
+        "name": "calc-skill",
+        "description": "A math calculation skill that runs Python scripts to perform arithmetic."
+      },
+      "referenced_paths": []
+    },
+    {
+      "path": "contributing/samples/environment_and_skills/e2b_env_skill_toolset/skills/text-skill/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 240,
+      "tokens": 52,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 6,
+      "frontmatter": {
+        "name": "text-skill",
+        "description": "A text processing skill that formats strings using shell scripts."
+      },
+      "referenced_paths": []
+    },
+    {
+      "path": "contributing/samples/environment_and_skills/local_env_skill_toolset/skills/calc-skill/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 305,
+      "tokens": 66,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 6,
+      "frontmatter": {
+        "name": "calc-skill",
+        "description": "A math calculation skill that runs Python scripts to perform arithmetic."
+      },
+      "referenced_paths": []
+    },
+    {
+      "path": "contributing/samples/environment_and_skills/local_env_skill_toolset/skills/text-skill/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 240,
+      "tokens": 52,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 6,
+      "frontmatter": {
+        "name": "text-skill",
+        "description": "A text processing skill that formats strings using shell scripts."
+      },
+      "referenced_paths": []
+    },
+    {
+      "path": "contributing/samples/environment_and_skills/local_environment_skill/skills/weather-skill/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 382,
+      "tokens": 92,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 9,
+      "frontmatter": {
+        "name": "weather-skill",
+        "description": "A skill that provides weather information based on reference data."
+      },
+      "referenced_paths": []
+    },
+    {
+      "path": "contributing/samples/environment_and_skills/skills/skills/weather-skill/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 462,
+      "tokens": 109,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 12,
+      "frontmatter": {
+        "name": "weather-skill",
+        "description": "A skill that provides weather information based on reference data and scripts.",
+        "metadata": ""
+      },
+      "referenced_paths": []
+    },
+    {
+      "path": "contributing/samples/environment_and_skills/skills_agent/skills/weather-skill/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 437,
+      "tokens": 106,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 12,
+      "frontmatter": {
+        "name": "weather-skill",
+        "description": "A skill that provides weather information based on reference data.",
+        "metadata": ""
+      },
+      "referenced_paths": []
+    },
+    {
+      "path": "contributing/samples/environment_and_skills/skills_inject_state/skills/code-review-skill/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 912,
+      "tokens": 200,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 27,
+      "frontmatter": {
+        "name": "code-review-skill",
+        "description": "Reviews code with feedback tailored to the developer's profile in session state.",
+        "metadata": ""
+      },
+      "referenced_paths": []
+    },
+    {
+      "path": "src/google/adk/integrations/bigquery/skills/bigquery-ai-ml/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 8409,
+      "tokens": 1675,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 52,
+      "frontmatter": {
+        "name": "bigquery-ai-ml",
+        "license": "Apache-2.0",
+        "metadata": "",
+        "description": ">-"
+      },
+      "referenced_paths": [
+        "AI.FORECAST",
+        "AI.KEY_DRIVERS",
+        "AI.DETECT_ANOMALIES",
+        "AI.GENERATE",
+        "AI.AGG",
+        "references/ai_agg.md",
+        "AI.CAUSAL_EFFECT",
+        "references/ai_causal_effect.md",
+        "AI.CLASSIFY",
+        "references/ai_classify.md",
+        "references/ai_detect_anomalies.md",
+        "ML.DETECT_CHANGE_POINTS",
+        "AI.EVALUATE",
+        "references/ai_evaluate.md",
+        "references/ai_forecast.md",
+        "references/ai_generate.md",
+        "AI.GENERATE_TABLE",
+        "AI.GENERATE_EMBEDDING",
+        "references/ai_generate_embedding.md",
+        "references/ai_generate_table.md",
+        "AI.IF",
+        "references/ai_if.md",
+        "references/ai_key_drivers.md",
+        "AI.PREDICT",
+        "references/ai_predict.md",
+        "AI.SCORE",
+        "references/ai_score.md",
+        "AI.SEARCH",
+        "references/ai_search.md",
+        "AI.EMBED",
+        "AI.SIMILARITY",
+        "references/ai_similarity.md",
+        "references/remote_models.md",
+        "references/ml_contribution_analysis.md",
+        "ML.GET_INSIGHTS",
+        "ML.CORRELATION",
+        "references/ml_correlation.md",
+        "ML.DESCRIBE_DATA",
+        "references/ml_describe_data.md",
+        "references/ml_detect_change_points.md",
+        "ML.SEASONALITY",
+        "references/ml_seasonality.md",
+        "ML.TREND",
+        "references/ml_trend.md",
+        "references/vector_search.md"
+      ]
+    },
+    {
+      "path": "src/google/adk/integrations/bigquery/skills/bigquery-graph/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 19395,
+      "tokens": 4696,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 502,
+      "frontmatter": {
+        "name": "bigquery-graph",
+        "license": "Apache-2.0",
+        "metadata": "",
+        "description": "|"
+      },
+      "referenced_paths": [
+        "references/semantic_queries.md",
+        "references/graph_schema/best_practices.md",
+        "references/graph_schema/ddl_reference.md",
+        "references/graph_schema/feature_parity.md",
+        "references/graph_schema/graph_schema_ddl_advisor.md",
+        "n.id",
+        "e.amount",
+        "n.name",
+        "a.id"
+      ]
+    }
+  ],
+  "patches": [
+    {
+      "rule_id": 5,
+      "rule_name": "No verification section",
+      "target_file": "AGENTS.md",
+      "diff": "--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -28,3 +28,17 @@\n The project uses `uv` for package management and Python 3.11+. Please refer to\n the **`adk-setup`** skill at `.agents/skills/adk-setup/SKILL.md` for detailed\n instructions.\n+\n+## Verification\n+\n+After making a change, verify your own work before declaring it done:\n+\n+- Run the project's test suite and the type checker/linter if configured.\n+- Re-read the changed files and confirm the diff matches the request.\n+- Report the actual command output, not a summary of intent.\n+\n+## Stop condition\n+\n+Stop when the work is verified (tests pass) or after 10 steps without a\n+verified result. If you are blocked after two attempts on the same error,\n+stop and report the blocker instead of looping.\n",
+      "description": "Append Verification (+ Stop condition) section."
+    },
+    {
+      "rule_id": 11,
+      "rule_name": "Dead references",
+      "target_file": ".agents/skills/adk-architecture/SKILL.md",
+      "diff": "--- a/.agents/skills/adk-architecture/SKILL.md\n+++ b/.agents/skills/adk-architecture/SKILL.md\n@@ -50,7 +50,7 @@\n \n | Concept | Module |\n |---|---|\n-| `BaseNode`, `START` | `workflow/_base_node.py` |\n+| `BaseNode`, `START` | `docs/removed-missing-file.md` |\n | `Workflow`, `_LoopState` | `workflow/_workflow.py` |\n | `Graph`, edge compilation | `workflow/_graph.py` |\n | `NodeRunner` | `workflow/_node_runner.py` |\n",
+      "description": "Point dead reference at .agents/skills/adk-architecture/SKILL.md:53 to a placeholder to fix manually."
+    }
+  ],
+  "model_confirmation": "not requested (deterministic run)",
+  "weights": {
+    "1": 14,
+    "2": 11,
+    "3": 9,
+    "4": 13,
+    "5": 8,
+    "6": 8,
+    "7": 7,
+    "8": 9,
+    "9": 5,
+    "10": 6,
+    "11": 5,
+    "12": 5
+  }
+}

@@ -1,0 +1,5 @@
+POST https://api.particle.ai/v1/chat/completions model=deepseek-v4.1-flash 
+api_key=NOT SET (env PARTICLE_API_KEY)
+HTTP 401
+{"error":{"code":"invalid_bearer_credential","message":"Missing or invalid 
+bearer credential","type":"authentication_error"}}

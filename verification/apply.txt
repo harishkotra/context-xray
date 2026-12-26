@@ -1,0 +1,8 @@
+r10(pass)=6/6 + r11(fail)=0/5 + r12(fail)=0/5 = 28/100 (pass=full weight, 
+warn=half, fail=0)
+report: /tmp/xray-applied/xray.html (9893 bytes)
+json:   /tmp/xray-applied/report.json
+Applied 2 patch(es): 28 -> 43 (delta +15)
+post-apply report: /tmp/xray-applied/xray.html
+context-xray 0.1.0  score 28/100  grade F
+repo: /Users/shk/experiments/content-xray/fixtures/conflict-repo  run_date: 

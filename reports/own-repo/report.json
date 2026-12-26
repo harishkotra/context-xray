@@ -1,0 +1,183 @@
+{
+  "repo_path": "/Users/shk/experiments/content-xray",
+  "run_date": "2026-12-26",
+  "score": 100,
+  "grade": "A",
+  "token_method": "tiktoken-cl100k_base",
+  "always_loaded_tokens": 936,
+  "always_loaded_chars": 3678,
+  "pct_of_200k_window": 0.468,
+  "tokens_per_turn": 936,
+  "files_found": 2,
+  "files_always": 2,
+  "files_lazy": 0,
+  "arithmetic": "score = r1(pass)=14/14 + r2(pass)=11/11 + r3(pass)=9/9 + r4(pass)=13/13 + r5(pass)=8/8 + r6(pass)=8/8 + r7(pass)=7/7 + r8(pass)=9/9 + r9(pass)=5/5 + r10(pass)=6/6 + r11(pass)=5/5 + r12(pass)=5/5 = 100/100 (pass=full weight, warn=half, fail=0)",
+  "rules": [
+    {
+      "id": 1,
+      "name": "Conflicting instructions",
+      "weight": 14,
+      "status": "pass",
+      "earned": 14,
+      "detail": "No cross-file contradictory clause pair found.",
+      "evidence": []
+    },
+    {
+      "id": 2,
+      "name": "Stale facts",
+      "weight": 11,
+      "status": "pass",
+      "earned": 11,
+      "detail": "No hardcoded date/version older than 90 days relative to run date.",
+      "evidence": []
+    },
+    {
+      "id": 3,
+      "name": "Duplicated rules",
+      "weight": 9,
+      "status": "pass",
+      "earned": 9,
+      "detail": "No duplicated normalised rule across always-loaded files.",
+      "evidence": []
+    },
+    {
+      "id": 4,
+      "name": "Token bloat on the always-loaded path",
+      "weight": 13,
+      "status": "pass",
+      "earned": 13,
+      "detail": "Always-loaded tokens = 936 (<1500, excellent band).",
+      "evidence": []
+    },
+    {
+      "id": 5,
+      "name": "No verification section",
+      "weight": 8,
+      "status": "pass",
+      "earned": 8,
+      "detail": "Instruction files mention verification and a concrete check.",
+      "evidence": []
+    },
+    {
+      "id": 6,
+      "name": "No stop condition",
+      "weight": 8,
+      "status": "pass",
+      "earned": 8,
+      "detail": "A stop condition / step bound is present.",
+      "evidence": []
+    },
+    {
+      "id": 7,
+      "name": "Unbounded tool output",
+      "weight": 7,
+      "status": "pass",
+      "earned": 7,
+      "detail": "Tool-use instructions carry limits, or none were found.",
+      "evidence": []
+    },
+    {
+      "id": 8,
+      "name": "Secrets in context",
+      "weight": 9,
+      "status": "pass",
+      "earned": 9,
+      "detail": "No key-shaped strings or literal tokens in always-loaded files.",
+      "evidence": []
+    },
+    {
+      "id": 9,
+      "name": "Unfalsifiable claims",
+      "weight": 5,
+      "status": "pass",
+      "earned": 5,
+      "detail": "No unfalsifiable superlatives in always-loaded files.",
+      "evidence": []
+    },
+    {
+      "id": 10,
+      "name": "Tool description overload",
+      "weight": 6,
+      "status": "pass",
+      "earned": 6,
+      "detail": "No MCP/tool config found, or descriptions within limits.",
+      "evidence": []
+    },
+    {
+      "id": 11,
+      "name": "Dead references",
+      "weight": 5,
+      "status": "pass",
+      "earned": 5,
+      "detail": "All 10 referenced paths exist.",
+      "evidence": []
+    },
+    {
+      "id": 12,
+      "name": "Model config absent",
+      "weight": 5,
+      "status": "pass",
+      "earned": 5,
+      "detail": "A configurable endpoint/base_url is documented.",
+      "evidence": []
+    }
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "kind": "instruction",
+      "loaded_mode": "always",
+      "chars": 2854,
+      "tokens": 705,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 58,
+      "frontmatter": {},
+      "referenced_paths": [
+        "report.json",
+        "src/xray/discovery.py",
+        "src/xray/rules/engine.py",
+        "src/xray/agents.py",
+        "src/xray/surgeon.py",
+        "src/xray/reporter.py",
+        "xray.html",
+        "fixtures/conflict-repo/",
+        "tests/",
+        "xray.toml",
+        ".env"
+      ]
+    },
+    {
+      "path": "README.md",
+      "kind": "readme_section",
+      "loaded_mode": "always",
+      "chars": 824,
+      "tokens": 231,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 16,
+      "frontmatter": {},
+      "referenced_paths": [
+        "google-adk==2.16.1",
+        "src/xray/rules/engine.py",
+        "xray.html",
+        "report.json",
+        "deepseek-v4.1-flash"
+      ]
+    }
+  ],
+  "patches": [],
+  "model_confirmation": "not requested (deterministic run)",
+  "weights": {
+    "1": 14,
+    "2": 11,
+    "3": 9,
+    "4": 13,
+    "5": 8,
+    "6": 8,
+    "7": 7,
+    "8": 9,
+    "9": 5,
+    "10": 6,
+    "11": 5,
+    "12": 5
+  }
+}

@@ -1,0 +1,20 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -28,3 +28,17 @@
+ The project uses `uv` for package management and Python 3.11+. Please refer to
+ the **`adk-setup`** skill at `.agents/skills/adk-setup/SKILL.md` for detailed
+ instructions.
++
++## Verification
++
++After making a change, verify your own work before declaring it done:
++
++- Run the project's test suite and the type checker/linter if configured.
++- Re-read the changed files and confirm the diff matches the request.
++- Report the actual command output, not a summary of intent.
++
++## Stop condition
++
++Stop when the work is verified (tests pass) or after 10 steps without a
++verified result. If you are blocked after two attempts on the same error,
++stop and report the blocker instead of looping.

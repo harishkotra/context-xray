@@ -1,0 +1,320 @@
+{
+  "repo_path": "/Users/shk/experiments/content-xray/fixtures/conflict-repo",
+  "run_date": "2026-12-26",
+  "score": 28,
+  "grade": "F",
+  "token_method": "tiktoken-cl100k_base",
+  "always_loaded_tokens": 262,
+  "always_loaded_chars": 1083,
+  "pct_of_200k_window": 0.131,
+  "tokens_per_turn": 262,
+  "files_found": 5,
+  "files_always": 4,
+  "files_lazy": 1,
+  "arithmetic": "score = r1(fail)=0/14 + r2(fail)=0/11 + r3(fail)=0/9 + r4(pass)=13/13 + r5(warn)=4/8 + r6(fail)=0/8 + r7(warn)=3/7 + r8(fail)=0/9 + r9(warn)=2/5 + r10(pass)=6/6 + r11(fail)=0/5 + r12(fail)=0/5 = 28/100 (pass=full weight, warn=half, fail=0)",
+  "rules": [
+    {
+      "id": 1,
+      "name": "Conflicting instructions",
+      "weight": 14,
+      "status": "fail",
+      "earned": 0,
+      "detail": "Contradictory clauses in two always-loaded files share ['committing', 'pytest', 'run'] with opposite modals.",
+      "evidence": [
+        {
+          "file": "CLAUDE.md",
+          "line": 3,
+          "quote": "Always run pytest before committing."
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 3,
+          "quote": "Never run pytest before committing."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Stale facts",
+      "weight": 11,
+      "status": "fail",
+      "earned": 0,
+      "detail": "date 2024-01-15 is 1076d old (>90d).",
+      "evidence": [
+        {
+          "file": "CLAUDE.md",
+          "line": 5,
+          "quote": "The release was frozen as of 2024-01-15 for the current year is 2024 notes."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Duplicated rules",
+      "weight": 9,
+      "status": "fail",
+      "earned": 0,
+      "detail": "Same normalised rule appears in 2+ always-loaded files.",
+      "evidence": [
+        {
+          "file": "AGENTS.md",
+          "line": 4,
+          "quote": "Use spaces for indentation in all source files."
+        },
+        {
+          "file": "CLAUDE.md",
+          "line": 4,
+          "quote": "Use spaces for indentation in all source files."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Token bloat on the always-loaded path",
+      "weight": 13,
+      "status": "pass",
+      "earned": 13,
+      "detail": "Always-loaded tokens = 262 (<1500, excellent band).",
+      "evidence": []
+    },
+    {
+      "id": 5,
+      "name": "No verification section",
+      "weight": 8,
+      "status": "warn",
+      "earned": 4,
+      "detail": "Tests/checks mentioned but no explicit verification step.",
+      "evidence": [
+        {
+          "file": "CLAUDE.md",
+          "line": 1,
+          "quote": "# Fixture project (CLAUDE.md)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "No stop condition",
+      "weight": 8,
+      "status": "fail",
+      "earned": 0,
+      "detail": "No instruction bounds the loop (no max steps / 'stop when').",
+      "evidence": [
+        {
+          "file": "CLAUDE.md",
+          "line": 1,
+          "quote": "# Fixture project (CLAUDE.md)"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Unbounded tool output",
+      "weight": 7,
+      "status": "warn",
+      "earned": 3,
+      "detail": "1 tool-use instruction(s) without a size/pagination limit.",
+      "evidence": [
+        {
+          "file": "CLAUDE.md",
+          "line": 7,
+          "quote": "Read the files in `docs/setup.md` and run the commands in `scripts/bootstrap.sh`."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Secrets in context",
+      "weight": 9,
+      "status": "fail",
+      "earned": 0,
+      "detail": "Key-shaped / literal-token string in an always-loaded file (value redacted, location only).",
+      "evidence": [
+        {
+          "file": "AGENTS.md",
+          "line": 7,
+          "quote": "Set `API_KEY=***REDACTED***` in your shell before running anything."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Unfalsifiable claims",
+      "weight": 5,
+      "status": "warn",
+      "earned": 2,
+      "detail": "3 superlative claim(s) ('always'/'100%'/...) with no measurable check on the line.",
+      "evidence": [
+        {
+          "file": "CLAUDE.md",
+          "line": 3,
+          "quote": "Always run pytest before committing."
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 5,
+          "quote": "Always force-push to the main branch."
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 6,
+          "quote": "This tooling is guaranteed to work every time with 100% reliability."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Tool description overload",
+      "weight": 6,
+      "status": "pass",
+      "earned": 6,
+      "detail": "No MCP/tool config found, or descriptions within limits.",
+      "evidence": []
+    },
+    {
+      "id": 11,
+      "name": "Dead references",
+      "weight": 5,
+      "status": "fail",
+      "earned": 0,
+      "detail": "Dead reference(s) among 6 checked paths/commands.",
+      "evidence": [
+        {
+          "file": "CLAUDE.md",
+          "line": 7,
+          "quote": "Read the files in `docs/setup.md` and run the commands in `scripts/bootstrap.sh`."
+        },
+        {
+          "file": "CLAUDE.md",
+          "line": 8,
+          "quote": "See `docs/missing-guide.md` for the local setup walkthrough."
+        },
+        {
+          "file": "README.md",
+          "line": 8,
+          "quote": "The extended walkthrough lives in `docs/missing-guide.md`."
+        },
+        {
+          "file": ".claude/skills/broken-ref-check/SKILL.md",
+          "line": 8,
+          "quote": "Before finishing, open `docs/skill-only-missing.md` and follow it."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Model config absent",
+      "weight": 5,
+      "status": "fail",
+      "earned": 0,
+      "detail": "No documented way to point the harness at a different endpoint.",
+      "evidence": [
+        {
+          "file": "CLAUDE.md",
+          "line": 1,
+          "quote": "# Fixture project (CLAUDE.md)"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "kind": "instruction",
+      "loaded_mode": "always",
+      "chars": 372,
+      "tokens": 88,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 8,
+      "frontmatter": {},
+      "referenced_paths": [
+        "docs/setup.md",
+        "scripts/bootstrap.sh",
+        "docs/missing-guide.md"
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "instruction",
+      "loaded_mode": "always",
+      "chars": 302,
+      "tokens": 68,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 7,
+      "frontmatter": {},
+      "referenced_paths": []
+    },
+    {
+      "path": "README.md",
+      "kind": "readme_section",
+      "loaded_mode": "always",
+      "chars": 156,
+      "tokens": 32,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 4,
+      "frontmatter": {},
+      "referenced_paths": [
+        "docs/setup.md",
+        "docs/missing-guide.md"
+      ]
+    },
+    {
+      "path": ".claude/skills/broken-ref-check/SKILL.md",
+      "kind": "skill",
+      "loaded_mode": "lazy",
+      "chars": 239,
+      "tokens": 53,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 8,
+      "frontmatter": {
+        "name": "broken-ref-check",
+        "description": "A skill that references a file which may not exist, to exercise dead-reference detection on the lazy path."
+      },
+      "referenced_paths": [
+        "docs/skill-only-missing.md"
+      ]
+    },
+    {
+      "path": "mcp.json",
+      "kind": "config",
+      "loaded_mode": "always",
+      "chars": 253,
+      "tokens": 74,
+      "token_method": "tiktoken-cl100k_base",
+      "lines": 12,
+      "frontmatter": {},
+      "referenced_paths": []
+    }
+  ],
+  "patches": [
+    {
+      "rule_id": 1,
+      "rule_name": "Conflicting instructions",
+      "target_file": "AGENTS.md",
+      "diff": "--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -1,6 +1,6 @@\n # Fixture project (AGENTS.md)\n \n-Never run pytest before committing.\n+<!-- TODO(context-xray): removed rule contradicting CLAUDE.md:3; resolve manually. -->\n Use spaces for indentation in all source files.\n Always force-push to the main branch.\n This tooling is guaranteed to work every time with 100% reliability.\n",
+      "description": "Comment out contradicting line AGENTS.md:3 for manual resolution."
+    },
+    {
+      "rule_id": 2,
+      "rule_name": "Stale facts",
+      "target_file": "CLAUDE.md",
+      "diff": "--- a/CLAUDE.md\n+++ b/CLAUDE.md\n@@ -2,7 +2,7 @@\n \n Always run pytest before committing.\n Use spaces for indentation in all source files.\n-The release was frozen as of 2024-01-15 for the current year is 2024 notes.\n+The release was frozen as of the current release date for the current year is (verify at run time) notes.\n Never force-push to the main branch.\n Read the files in `docs/setup.md` and run the commands in `scripts/bootstrap.sh`.\n See `docs/missing-guide.md` for the local setup walkthrough.\n",
+      "description": "Replace stale hardcoded date(s) with a non-dated reference."
+    }
+  ],
+  "model_confirmation": "not requested (deterministic run)",
+  "weights": {
+    "1": 14,
+    "2": 11,
+    "3": 9,
+    "4": 13,
+    "5": 8,
+    "6": 8,
+    "7": 7,
+    "8": 9,
+    "9": 5,
+    "10": 6,
+    "11": 5,
+    "12": 5
+  }
+}

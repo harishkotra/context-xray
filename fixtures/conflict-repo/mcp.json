@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "fixture-tools": {
+      "command": "python3",
+      "args": ["-m", "fixture_tools"],
+      "tools": [
+        {"name": "alpha", "description": "Short."},
+        {"name": "beta", "description": "Short too."}
+      ]
+    }
+  }
+}

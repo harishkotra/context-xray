@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>context-xray — /Users/shk/experiments/content-xray</title>
+<style>
+:root{--bg:#0B0D10;--panel:#12161B;--text:#E8ECEF;--muted:#7A8590;--fail:#FF5470;--warn:#F2B544;--pass:#2A2F36}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:24px}
+.panel{background:var(--panel);border:1px solid #1E242C;border-radius:8px;padding:20px 24px;margin-bottom:16px}
+.score{font-size:64px;font-weight:700;line-height:1}
+.grade{font-size:20px;color:var(--muted)}
+.muted{color:var(--muted)} .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;white-space:pre-wrap;word-break:break-word}
+table{border-collapse:collapse;width:100%} th,td{border-bottom:1px solid #1E242C;padding:8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.st-fail{color:var(--fail)} .st-warn{color:var(--warn)} .st-pass{color:#8FE3B0}
+svg text{fill:var(--text);font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.bar-bg{fill:#1E242C}.bar-fg{fill:#8FE3B0}.bar-base{fill:var(--muted)}
+a{color:#7AB8FF}
+</style></head><body>
+<div class="panel"><div class="score">100<span class="grade"> / 100 &nbsp;grade A</span></div>
+<p class="muted">repo: /Users/shk/experiments/content-xray &nbsp;|&nbsp; run date: 2026-12-26 &nbsp;|&nbsp; token method: <strong>tiktoken-cl100k_base</strong> &nbsp;|&nbsp; always-loaded: 936 tokens (3678 chars) = 0.468% of a 200k window, 936 tokens/turn</p>
+<p class="mono muted">score = r1(pass)=14/14 + r2(pass)=11/11 + r3(pass)=9/9 + r4(pass)=13/13 + r5(pass)=8/8 + r6(pass)=8/8 + r7(pass)=7/7 + r8(pass)=9/9 + r9(pass)=5/5 + r10(pass)=6/6 + r11(pass)=5/5 + r12(pass)=5/5 = 100/100 (pass=full weight, warn=half, fail=0)</p>
+<p class="muted">files found: 2 (always 2, on-demand 0) &nbsp;|&nbsp; model confirmation: not requested (deterministic run)</p>
+
+</div>
+<div class="panel"><h2>X-ray: context stack</h2>
+<p class="muted">Solid = always-loaded, outlined = on-demand. Height ∝ token share. Hover a layer for path, tokens, rule hits.</p>
+<svg width="760" height="504" role="img" aria-label="context stack">
+
+<g><title>AGENTS.md | 705 tokens | always | hits: none</title>
+<rect x="180" y="8" width="420" height="362" fill="#2A2F36" />
+<text x="0" y="193.0">AGENTS.md</text>
+<text x="612" y="193.0">705 tok</text>
+</g>
+
+<g><title>README.md | 231 tokens | always | hits: none</title>
+<rect x="180" y="374" width="420" height="118" fill="#2A2F36" />
+<text x="0" y="437.0">README.md</text>
+<text x="612" y="437.0">231 tok</text>
+</g>
+
+</svg></div>
+<div class="panel"><h2>Rules (12, weights sum to 100)</h2>
+<table><tr><th>#</th><th>Rule</th><th>Status</th><th>Weight</th><th>Earned</th><th>Evidence</th></tr>
+
+<tr><td>1</td><td>Conflicting instructions<br><span class="muted">No cross-file contradictory clause pair found.</span></td>
+<td class="st-pass">pass</td><td>14</td><td>14</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>2</td><td>Stale facts<br><span class="muted">No hardcoded date/version older than 90 days relative to run date.</span></td>
+<td class="st-pass">pass</td><td>11</td><td>11</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>3</td><td>Duplicated rules<br><span class="muted">No duplicated normalised rule across always-loaded files.</span></td>
+<td class="st-pass">pass</td><td>9</td><td>9</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>4</td><td>Token bloat on the always-loaded path<br><span class="muted">Always-loaded tokens = 936 (<1500, excellent band).</span></td>
+<td class="st-pass">pass</td><td>13</td><td>13</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>5</td><td>No verification section<br><span class="muted">Instruction files mention verification and a concrete check.</span></td>
+<td class="st-pass">pass</td><td>8</td><td>8</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>6</td><td>No stop condition<br><span class="muted">A stop condition / step bound is present.</span></td>
+<td class="st-pass">pass</td><td>8</td><td>8</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>7</td><td>Unbounded tool output<br><span class="muted">Tool-use instructions carry limits, or none were found.</span></td>
+<td class="st-pass">pass</td><td>7</td><td>7</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>8</td><td>Secrets in context<br><span class="muted">No key-shaped strings or literal tokens in always-loaded files.</span></td>
+<td class="st-pass">pass</td><td>9</td><td>9</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>9</td><td>Unfalsifiable claims<br><span class="muted">No unfalsifiable superlatives in always-loaded files.</span></td>
+<td class="st-pass">pass</td><td>5</td><td>5</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>10</td><td>Tool description overload<br><span class="muted">No MCP/tool config found, or descriptions within limits.</span></td>
+<td class="st-pass">pass</td><td>6</td><td>6</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>11</td><td>Dead references<br><span class="muted">All 10 referenced paths exist.</span></td>
+<td class="st-pass">pass</td><td>5</td><td>5</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>12</td><td>Model config absent<br><span class="muted">A configurable endpoint/base_url is documented.</span></td>
+<td class="st-pass">pass</td><td>5</td><td>5</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+</table>
+<p class="muted mono">score = r1(pass)=14/14 + r2(pass)=11/11 + r3(pass)=9/9 + r4(pass)=13/13 + r5(pass)=8/8 + r6(pass)=8/8 + r7(pass)=7/7 + r8(pass)=9/9 + r9(pass)=5/5 + r10(pass)=6/6 + r11(pass)=5/5 + r12(pass)=5/5 = 100/100 (pass=full weight, warn=half, fail=0)</p></div>
+
+<div class="panel"><h2>Files</h2>
+<table><tr><th>Path</th><th>Kind</th><th>Loaded</th><th>Chars</th><th>Tokens (tiktoken-cl100k_base)</th></tr>
+<tr><td class="mono">AGENTS.md</td><td>instruction</td><td>always</td><td>2854</td><td>705</td></tr><tr><td class="mono">README.md</td><td>readme_section</td><td>always</td><td>824</td><td>231</td></tr>
+</table></div>
+</body></html>

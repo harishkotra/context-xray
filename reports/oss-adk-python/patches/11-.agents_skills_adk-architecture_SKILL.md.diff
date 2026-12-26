@@ -1,0 +1,11 @@
+--- a/.agents/skills/adk-architecture/SKILL.md
++++ b/.agents/skills/adk-architecture/SKILL.md
+@@ -50,7 +50,7 @@
+ 
+ | Concept | Module |
+ |---|---|
+-| `BaseNode`, `START` | `workflow/_base_node.py` |
++| `BaseNode`, `START` | `docs/removed-missing-file.md` |
+ | `Workflow`, `_LoopState` | `workflow/_workflow.py` |
+ | `Graph`, edge compilation | `workflow/_graph.py` |
+ | `NodeRunner` | `workflow/_node_runner.py` |

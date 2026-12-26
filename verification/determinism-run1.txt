@@ -1,0 +1,25 @@
+context-xray 0.1.0  score 28/100  grade F
+repo: /Users/shk/experiments/content-xray/fixtures/conflict-repo  run_date: 
+2026-12-26  tokens: tiktoken-cl100k_base
+always-loaded: 262 tokens (1083 chars) = 0.131% of 200k, 262 tokens/turn; files 
+5 (always 4, on-demand 1)
+Top deductions
+  rule 1 Conflicting instructions: fail (-14) at CLAUDE.md:3 — Contradictory 
+clauses in two always-loaded files share ['committing', 'pytest', 'run'] with 
+opposite modals.
+  rule 2 Stale facts: fail (-11) at CLAUDE.md:5 — date 2024-01-15 is 1076d old 
+(>90d).
+  rule 3 Duplicated rules: fail (-9) at AGENTS.md:4 — Same normalised rule 
+appears in 2+ always-loaded files.
+Patches proposed (apply with --apply)
+  rule 1 Conflicting instructions: AGENTS.md — Comment out contradicting line 
+AGENTS.md:3 for manual resolution.
+  rule 2 Stale facts: CLAUDE.md — Replace stale hardcoded date(s) with a 
+non-dated reference.
+  diffs in /tmp/xray-run1/patches
+score = r1(fail)=0/14 + r2(fail)=0/11 + r3(fail)=0/9 + r4(pass)=13/13 + 
+r5(warn)=4/8 + r6(fail)=0/8 + r7(warn)=3/7 + r8(fail)=0/9 + r9(warn)=2/5 + 
+r10(pass)=6/6 + r11(fail)=0/5 + r12(fail)=0/5 = 28/100 (pass=full weight, 
+warn=half, fail=0)
+report: /tmp/xray-run1/xray.html (9893 bytes)
+json:   /tmp/xray-run1/report.json

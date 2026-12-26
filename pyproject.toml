@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "context-xray"
+version = "0.1.0"
+description = "X-ray any repo's agent context: score it out of 100 with cited evidence, emit an HTML report and real patches."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "google-adk[extensions]==2.16.1",
+    "httpx",
+    "pydantic",
+    "rich",
+    "jinja2",
+    "tiktoken",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+context-xray = "xray.cli:main"
+xray = "xray.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

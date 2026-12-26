@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>context-xray — /Users/shk/experiments/content-xray/fixtures/conflict-repo</title>
+<style>
+:root{--bg:#0B0D10;--panel:#12161B;--text:#E8ECEF;--muted:#7A8590;--fail:#FF5470;--warn:#F2B544;--pass:#2A2F36}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:24px}
+.panel{background:var(--panel);border:1px solid #1E242C;border-radius:8px;padding:20px 24px;margin-bottom:16px}
+.score{font-size:64px;font-weight:700;line-height:1}
+.grade{font-size:20px;color:var(--muted)}
+.muted{color:var(--muted)} .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;white-space:pre-wrap;word-break:break-word}
+table{border-collapse:collapse;width:100%} th,td{border-bottom:1px solid #1E242C;padding:8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.st-fail{color:var(--fail)} .st-warn{color:var(--warn)} .st-pass{color:#8FE3B0}
+svg text{fill:var(--text);font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.bar-bg{fill:#1E242C}.bar-fg{fill:#8FE3B0}.bar-base{fill:var(--muted)}
+a{color:#7AB8FF}
+</style></head><body>
+<div class="panel"><div class="score">28<span class="grade"> / 100 &nbsp;grade F</span></div>
+<p class="muted">repo: /Users/shk/experiments/content-xray/fixtures/conflict-repo &nbsp;|&nbsp; run date: 2026-12-26 &nbsp;|&nbsp; token method: <strong>tiktoken-cl100k_base</strong> &nbsp;|&nbsp; always-loaded: 262 tokens (1083 chars) = 0.131% of a 200k window, 262 tokens/turn</p>
+<p class="mono muted">score = r1(fail)=0/14 + r2(fail)=0/11 + r3(fail)=0/9 + r4(pass)=13/13 + r5(warn)=4/8 + r6(fail)=0/8 + r7(warn)=3/7 + r8(fail)=0/9 + r9(warn)=2/5 + r10(pass)=6/6 + r11(fail)=0/5 + r12(fail)=0/5 = 28/100 (pass=full weight, warn=half, fail=0)</p>
+<p class="muted">files found: 5 (always 4, on-demand 1) &nbsp;|&nbsp; model confirmation: not requested (deterministic run)</p>
+
+</div>
+<div class="panel"><h2>X-ray: context stack</h2>
+<p class="muted">Solid = always-loaded, outlined = on-demand. Height ∝ token share. Hover a layer for path, tokens, rule hits.</p>
+<svg width="760" height="517" role="img" aria-label="context stack">
+
+<g><title>CLAUDE.md | 88 tokens | always | hits: rule 1 fail, rule 2 fail, rule 3 fail, rule 5 warn, rule 6 fail, rule 7 warn, rule 9 warn, rule 11 fail, rule 11 fail, rule 12 fail</title>
+<rect x="180" y="8" width="420" height="134" fill="#FF5470" />
+<text x="0" y="79.0">CLAUDE.md</text>
+<text x="612" y="79.0">88 tok</text>
+</g>
+
+<g><title>AGENTS.md | 68 tokens | always | hits: rule 1 fail, rule 3 fail, rule 8 fail, rule 9 warn, rule 9 warn</title>
+<rect x="180" y="146" width="420" height="104" fill="#FF5470" />
+<text x="0" y="202.0">AGENTS.md</text>
+<text x="612" y="202.0">68 tok</text>
+</g>
+
+<g><title>README.md | 32 tokens | always | hits: rule 11 fail</title>
+<rect x="180" y="254" width="420" height="49" fill="#FF5470" />
+<text x="0" y="282.5">README.md</text>
+<text x="612" y="282.5">32 tok</text>
+</g>
+
+<g><title>.claude/skills/broken-ref-check/SKILL.md | 53 tokens | lazy | hits: rule 11 fail</title>
+<rect x="180" y="307" width="420" height="81" fill="#FF5470" fill-opacity="0.08" stroke="#FF5470" stroke-width="1.5"/>
+<text x="0" y="351.5">…/skills/broken-ref-check/SKILL.md</text>
+<text x="612" y="351.5">53 tok</text>
+</g>
+
+<g><title>mcp.json | 74 tokens | always | hits: none</title>
+<rect x="180" y="392" width="420" height="113" fill="#2A2F36" />
+<text x="0" y="452.5">mcp.json</text>
+<text x="612" y="452.5">74 tok</text>
+</g>
+
+</svg></div>
+<div class="panel"><h2>Rules (12, weights sum to 100)</h2>
+<table><tr><th>#</th><th>Rule</th><th>Status</th><th>Weight</th><th>Earned</th><th>Evidence</th></tr>
+
+<tr><td>1</td><td>Conflicting instructions<br><span class="muted">Contradictory clauses in two always-loaded files share ['committing', 'pytest', 'run'] with opposite modals.</span></td>
+<td class="st-fail">fail</td><td>14</td><td>0</td>
+<td class="mono">CLAUDE.md:3 — Always run pytest before committing.<br>AGENTS.md:3 — Never run pytest before committing.</td></tr>
+
+<tr><td>2</td><td>Stale facts<br><span class="muted">date 2024-01-15 is 1076d old (>90d).</span></td>
+<td class="st-fail">fail</td><td>11</td><td>0</td>
+<td class="mono">CLAUDE.md:5 — The release was frozen as of 2024-01-15 for the current year is 2024 notes.</td></tr>
+
+<tr><td>3</td><td>Duplicated rules<br><span class="muted">Same normalised rule appears in 2+ always-loaded files.</span></td>
+<td class="st-fail">fail</td><td>9</td><td>0</td>
+<td class="mono">AGENTS.md:4 — Use spaces for indentation in all source files.<br>CLAUDE.md:4 — Use spaces for indentation in all source files.</td></tr>
+
+<tr><td>4</td><td>Token bloat on the always-loaded path<br><span class="muted">Always-loaded tokens = 262 (<1500, excellent band).</span></td>
+<td class="st-pass">pass</td><td>13</td><td>13</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>5</td><td>No verification section<br><span class="muted">Tests/checks mentioned but no explicit verification step.</span></td>
+<td class="st-warn">warn</td><td>8</td><td>4</td>
+<td class="mono">CLAUDE.md:1 — # Fixture project (CLAUDE.md)</td></tr>
+
+<tr><td>6</td><td>No stop condition<br><span class="muted">No instruction bounds the loop (no max steps / 'stop when').</span></td>
+<td class="st-fail">fail</td><td>8</td><td>0</td>
+<td class="mono">CLAUDE.md:1 — # Fixture project (CLAUDE.md)</td></tr>
+
+<tr><td>7</td><td>Unbounded tool output<br><span class="muted">1 tool-use instruction(s) without a size/pagination limit.</span></td>
+<td class="st-warn">warn</td><td>7</td><td>3</td>
+<td class="mono">CLAUDE.md:7 — Read the files in `docs/setup.md` and run the commands in `scripts/bootstrap.sh`.</td></tr>
+
+<tr><td>8</td><td>Secrets in context<br><span class="muted">Key-shaped / literal-token string in an always-loaded file (value redacted, location only).</span></td>
+<td class="st-fail">fail</td><td>9</td><td>0</td>
+<td class="mono">AGENTS.md:7 — Set `API_KEY=***REDACTED***` in your shell before running anything.</td></tr>
+
+<tr><td>9</td><td>Unfalsifiable claims<br><span class="muted">3 superlative claim(s) ('always'/'100%'/...) with no measurable check on the line.</span></td>
+<td class="st-warn">warn</td><td>5</td><td>2</td>
+<td class="mono">CLAUDE.md:3 — Always run pytest before committing.<br>AGENTS.md:5 — Always force-push to the main branch.<br>AGENTS.md:6 — This tooling is guaranteed to work every time with 100% reliability.</td></tr>
+
+<tr><td>10</td><td>Tool description overload<br><span class="muted">No MCP/tool config found, or descriptions within limits.</span></td>
+<td class="st-pass">pass</td><td>6</td><td>6</td>
+<td class="mono"><span class="muted">—</span></td></tr>
+
+<tr><td>11</td><td>Dead references<br><span class="muted">Dead reference(s) among 6 checked paths/commands.</span></td>
+<td class="st-fail">fail</td><td>5</td><td>0</td>
+<td class="mono">CLAUDE.md:7 — Read the files in `docs/setup.md` and run the commands in `scripts/bootstrap.sh`.<br>CLAUDE.md:8 — See `docs/missing-guide.md` for the local setup walkthrough.<br>README.md:8 — The extended walkthrough lives in `docs/missing-guide.md`.<br>.claude/skills/broken-ref-check/SKILL.md:8 — Before finishing, open `docs/skill-only-missing.md` and follow it.</td></tr>
+
+<tr><td>12</td><td>Model config absent<br><span class="muted">No documented way to point the harness at a different endpoint.</span></td>
+<td class="st-fail">fail</td><td>5</td><td>0</td>
+<td class="mono">CLAUDE.md:1 — # Fixture project (CLAUDE.md)</td></tr>
+
+</table>
+<p class="muted mono">score = r1(fail)=0/14 + r2(fail)=0/11 + r3(fail)=0/9 + r4(pass)=13/13 + r5(warn)=4/8 + r6(fail)=0/8 + r7(warn)=3/7 + r8(fail)=0/9 + r9(warn)=2/5 + r10(pass)=6/6 + r11(fail)=0/5 + r12(fail)=0/5 = 28/100 (pass=full weight, warn=half, fail=0)</p></div>
+
+<div class="panel"><h2>Patches</h2>
+<p><strong>Rule 1 (Conflicting instructions)</strong> — Comment out contradicting line AGENTS.md:3 for manual resolution. → <span class="mono">AGENTS.md</span></p><pre class="mono">--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,6 +1,6 @@
+ # Fixture project (AGENTS.md)
+ 
+-Never run pytest before committing.
++<!-- TODO(context-xray): removed rule contradicting CLAUDE.md:3; resolve manually. -->
+ Use spaces for indentation in all source files.
+ Always force-push to the main branch.
+ This tooling is guaranteed to work every time with 100% reliability.
+</pre><p><strong>Rule 2 (Stale facts)</strong> — Replace stale hardcoded date(s) with a non-dated reference. → <span class="mono">CLAUDE.md</span></p><pre class="mono">--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -2,7 +2,7 @@
+ 
+ Always run pytest before committing.
+ Use spaces for indentation in all source files.
+-The release was frozen as of 2024-01-15 for the current year is 2024 notes.
++The release was frozen as of the current release date for the current year is (verify at run time) notes.
+ Never force-push to the main branch.
+ Read the files in `docs/setup.md` and run the commands in `scripts/bootstrap.sh`.
+ See `docs/missing-guide.md` for the local setup walkthrough.
+</pre>
+</div>
+
+<div class="panel"><h2>Files</h2>
+<table><tr><th>Path</th><th>Kind</th><th>Loaded</th><th>Chars</th><th>Tokens (tiktoken-cl100k_base)</th></tr>
+<tr><td class="mono">CLAUDE.md</td><td>instruction</td><td>always</td><td>372</td><td>88</td></tr><tr><td class="mono">AGENTS.md</td><td>instruction</td><td>always</td><td>302</td><td>68</td></tr><tr><td class="mono">README.md</td><td>readme_section</td><td>always</td><td>156</td><td>32</td></tr><tr><td class="mono">.claude/skills/broken-ref-check/SKILL.md</td><td>skill</td><td>lazy</td><td>239</td><td>53</td></tr><tr><td class="mono">mcp.json</td><td>config</td><td>always</td><td>253</td><td>74</td></tr>
+</table></div>
+</body></html>

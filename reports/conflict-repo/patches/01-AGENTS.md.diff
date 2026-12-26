@@ -1,0 +1,10 @@
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,6 +1,6 @@
+ # Fixture project (AGENTS.md)
+ 
+-Never run pytest before committing.
++<!-- TODO(context-xray): removed rule contradicting CLAUDE.md:3; resolve manually. -->
+ Use spaces for indentation in all source files.
+ Always force-push to the main branch.
+ This tooling is guaranteed to work every time with 100% reliability.
